@@ -56,7 +56,7 @@ guarantees](requirements.md#privacy-and-security), especially with regards to
 other devices on the network.
 
 We assume that the protocol should work on devices with [low-end CPUs and
-constrained memory](device_specs.md), which are typical in special purpose
+constrained memory](archive/device_specs.md), which are typical in special purpose
 devices like smart TVs and connected speakers.  We also assume the protocol will
 be used on [battery-powered devices](requirements.md#hardware-and-efficiency). 
 

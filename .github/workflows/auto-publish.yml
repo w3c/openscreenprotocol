@@ -40,23 +40,12 @@ jobs:
           ${{ steps.setup-python.outputs.python-path }} -m pip install --upgrade pip
           ${{ steps.setup-python.outputs.python-path }} -m pip install Pygments
 
-      # Note: the step actually generates all CDDL message pages, but the
-      # w3c/spec-prod action cleans these files after each build, so we'll
-      # have to generate them again each time.
-      - name: Generate messages_appendix.html
+      - name: Generate application_messages.html
         run: ${{ steps.setup-python.outputs.python-path }} scripts/pygmentize_dir.py
 
       # See doc at https://github.com/w3c/spec-prod/#spec-prod
       # The action only deploys the generated spec to the gh-pages branch when
       # the workflow was triggered by a push to the default branch.
-      - name: Build and validate index.html, push to gh-pages branch if needed
-        uses: w3c/spec-prod@v2
-        with:
-          GH_PAGES_BRANCH: gh-pages
-
-      - name: Generate application_messages.html
-        run: ${{ steps.setup-python.outputs.python-path }} scripts/pygmentize_dir.py
-
       - name: Build and validate application.html, push to gh-pages branch if needed
         uses: w3c/spec-prod@v2
         with:
@@ -67,13 +56,3 @@ jobs:
           W3C_WG_DECISION_URL: https://lists.w3.org/Archives/Public/public-secondscreen/2022Apr/0007.html
           W3C_BUILD_OVERRIDE: |
             status: WD
-
-      - name: Generate network_messages.html
-        run: ${{ steps.setup-python.outputs.python-path }} scripts/pygmentize_dir.py
-
-      - name: Build and validate network.html, push to gh-pages branch if needed
-        uses: w3c/spec-prod@v2
-        with:
-          SOURCE: network.bs
-          TOOLCHAIN: bikeshed
-          GH_PAGES_BRANCH: gh-pages
