@@ -35,7 +35,7 @@ single-board computers with:
 * 802.11 b/g/n wireless LAN module (via USB)
 
 These are similar to Android One smartphones and slightly more powerful than
-previous generation streaming devices (see [Device Specs](../device_specs.md)).
+previous generation streaming devices (see [Device Specs](../archive/device_specs.md)).
 
 The default operating system for Raspberry Pi devices is
 [Raspbian](https://www.raspberrypi.org/downloads/raspbian/), which is

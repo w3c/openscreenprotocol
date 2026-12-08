@@ -107,11 +107,11 @@ TBD
 1. It should be possible to implement an Open Screen presentation display using
    modest hardware requirements, similar to what is found in a low end
    smartphone, smart TV or streaming device. See the [Device
-   Specifications](device_specs.md) document for expected presentation display
+   Specifications](archive/device_specs.md) document for expected presentation display
    hardware specifications.
 
 2. It should be possible to implement an Open Screen controlling user agent on a
-   low-end smartphone. See the [Device Specifications](device_specs.md) document
+   low-end smartphone. See the [Device Specifications](archive/device_specs.md) document
    for expected controlling user agent hardware specifications.
 
 3. The discovery and connection protocols should minimize power consumption,
