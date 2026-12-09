@@ -56,14 +56,13 @@ Internet-connected TVs, HDMI dongles, and smart speakers.
 
 The Open Screen Application Protocol is intended to be supported by a variety of
 connection technologies between browsers and devices.  There are guidelines on
-how allow browsers and devices should discover one another, and requirements
-that communication between browsers and devices be authenticated and
-confidential.  These requirements and guidelines may be met by multiple possible
-implementations.  Browsers and devices that wish to interoperate may implement
-the [Open Screen Network
-Protocol](https://w3c.github.io/openscreenprotocol/network.html), which
-implements a suite of protocols for browsers and devices to discover, connect,
-and authenticate each other on a local area network.
+how browsers and devices should discover one another, and requirements that
+communication between browsers and devices be authenticated and confidential.
+These requirements and guidelines may be met by multiple possible
+implementations.  The [Open Screen Network
+Protocol](https://w3c.github.io/openscreenprotocol/network.html), which defined
+one such suite of protocols for browsers and devices to discover, connect, and
+authenticate each other on a local area network, has been discontinued.
 
 The Open Screen Application Protocol allows a browser to present a URL, initiate
 remote playback of an HTML <l spec=html>[=media element=]</l>, and stream media
@@ -118,7 +117,7 @@ Discovery mechanisms between [=OSP agents=] should provide sufficient informatio
 initiate an network data transport between them, typically by obtaining an IP
 address of the peer, and to initiate an authentication handshake between them.
 The [Open Screen Network Protocol](https://w3c.github.io/openscreenprotocol/network.html)
-provides one such implementation using multicast DNS (mDNS).
+(now discontinued) defined one such implementation using multicast DNS (mDNS).
 
 [=OSP agents=] are intended to support interactive media experiences to users
 who are in phyiscal proximity to both agents (i.e., browser and receiver
