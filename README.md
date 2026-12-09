@@ -19,7 +19,7 @@ to contribute.
 
 The protocol will meet the [functional and non-functional
 requirements](requirements.md) of the respective APIs as well as [hardware
-requirements](device_specs.md) for prospective implementations.
+requirements](archive/device_specs.md) for prospective implementations.
 
 ### Status
 

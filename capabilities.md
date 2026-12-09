@@ -1,13 +1,13 @@
 # Open Screen Protocol Capabilities Registry
 
 This registry lists the known protocol capabilities used in the [Open Screen
-Protocol](https://webscreens.github.io/openscreenprotocol/).  An Open Screen
+Protocol](https://w3c.github.io/openscreenprotocol/).  An Open Screen
 agent uses capabilities to inform other agents which protocol messages it
 understands.
 
 Capability values 1-999 are reserved for use by the Open Screen Protocol itself.
 They are listed here for completeness, but are more fully described in the [Open
-Screen Protocol](https://webscreens.github.io/openscreenprotocol/#transport).
+Screen Protocol](https://w3c.github.io/openscreenprotocol/#protocol-extensions).
 
 ## Open Screen Protocol Capabilities
 

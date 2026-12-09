@@ -37,15 +37,15 @@ based on Markdown.
 Things you can do:
 
 * `make lint` checks the input document for errors.
-* `make watch` runs in the background and regenerates `index.html` immediately
-   after you modify `index.bs`.
+* `make watch` runs in the background and regenerates `application.html` immediately
+   after you modify `application.bs`.
 
 ## Using GitHub
 
 Direct contributions to the spec should be made using the [Fork &
 Pull](https://help.github.com/articles/using-pull-requests/#fork--pull)
-model. The `openscreenprotocol` directory contains the spec source `index.bs`,
-the messages definition `messages_appendix.cddl`, and a `Makefile` to generate
+model. The `openscreenprotocol` directory contains the spec source `application.bs`,
+the messages definition `application_messages.cddl`, and a `Makefile` to generate
 the spec.
 
 1. Before doing any local changes, it is a good idea to ensure your fork is up-to-date with the upstream repository:
@@ -53,11 +53,11 @@ the spec.
     git fetch upstream
     git merge upstream/main
     ```
-1. In the `openscreenprotocol` directory, update the spec source `index.bs` with your changes.
+1. In the `openscreenprotocol` directory, update the spec source `application.bs` with your changes.
 1. Review your changes and commit them locally:
    ```bash
     git diff
-    git add index.bs
+    git add application.bs
     git commit -m "Your commit message"
    ```
 [How to write a Git commit message](http://chris.beams.io/posts/git-commit/)
@@ -70,8 +70,8 @@ changes, please create a new branch instead.
 1. On GitHub, navigate to your fork `https://github.com/YOUR_GITHUB_USERNAME/openscreenprotocol`
 and create a pull request with your changes.
 1. Assuming there are no concerns from the group in a reasonable time, the editor
-will merge the changes to the upstream `webscreens/openscreenprotocol` repository,
-and the Editor's Draft hosted at https://webscreens.github.io/openscreenprotocol/
+will merge the changes to the upstream `w3c/openscreenprotocol` repository,
+and the Editor's Draft hosted at https://w3c.github.io/openscreenprotocol/
 is automatically updated.
 1. Pull requests sometimes contain work-in-progress commits such as "fix typos" or
 "oops" commits, that do not need to be included in the Git history of the main
