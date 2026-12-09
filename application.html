@@ -7,7 +7,7 @@
   <link href="https://www.w3.org/StyleSheets/TR/2021/W3C-ED" rel="stylesheet">
   <meta content="Bikeshed version e0b165ae4, updated Mon Nov 2 15:16:49 2026 -0800" name="generator">
   <link href="https://w3c.github.io/openscreenprotocol/application.html" rel="canonical">
-  <meta content="c2066f56b7b72caf3fd5bcfbebe39b1f46d9f6fb" name="revision">
+  <meta content="a02ecb04da4336ae99267858befe61c127ac58fd" name="revision">
   <meta content="dark light" name="color-scheme">
   <link href="https://www.w3.org/StyleSheets/TR/2021/dark.css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css">
 <style>
@@ -1466,12 +1466,10 @@ values:</p>
    <dl>
     <dt data-md>remote-playback-id
     <dd data-md>
-     <p>An identifier for this remote playback.  It should be universally unique
-among all remote playbacks.</p>
-   </dl>
-   <p class="note" role="note"><span class="marker">Note:</span> A version 4 (pseudorandom) <a data-link-type="dfn" href="https://datatracker.ietf.org/doc/html/rfc4122#section-4.4" id="ref-for-section-4.4">UUID</a> is recommended as it meets the
-requirements for a remote-playback-id.</p>
-   <dl>
+     <p>Identifies this remote playback.  Must be unique for the (controller,
+receiver) pair.  Can be used later to modify or terminate the remote
+playback.  These IDs should be treated like other IDs with regards to
+the <code>state-token</code> as specified in <a href="#requests-responses-watches">§ 9 Requests, Responses, and Watches</a>.</p>
     <dt data-md>sources (optional)
     <dd data-md>
      <p>The <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/media.html#media-resource" id="ref-for-media-resource①">media resources</a> that the controller has selected for playback
@@ -1839,8 +1837,10 @@ for the initial state in the <a data-link-type="dfn" href="#remote-playback-star
     <dd data-md>
      <p>The current <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/media.html#media-resource" id="ref-for-media-resource⑨">media resource</a>. See
 <code class="idl"><a data-link-type="idl" href="https://html.spec.whatwg.org/multipage/media.html#dom-media-currentsrc" id="ref-for-dom-media-currentsrc①">HTMLMediaElement.currentSrc</a></code>.
-Must be present in the initial state in the <a data-link-type="dfn" href="#remote-playback-start-response" id="ref-for-remote-playback-start-response③">remote-playback-start-response</a> message
-so the controller knows what <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/media.html#media-resource" id="ref-for-media-resource①⓪">media resource</a> was selected for playback.</p>
+When <code>sources</code> is non-empty in <a data-link-type="dfn" href="#remote-playback-start-request" id="ref-for-remote-playback-start-request⑦">remote-playback-start-request</a>, must be
+present in the initial state in the <a data-link-type="dfn" href="#remote-playback-start-response" id="ref-for-remote-playback-start-response③">remote-playback-start-response</a>
+message so the controller knows what <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/media.html#media-resource" id="ref-for-media-resource①⓪">media resource</a> was selected for
+playback.  Omitted when starting media remoting without <code>sources</code>.</p>
     <dt data-md>loading
     <dd data-md>
      <p>The state of network activity for loading the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/media.html#media-resource" id="ref-for-media-resource①①">media resource</a>. See
@@ -1988,7 +1988,7 @@ the media sync time sent with individual media frames using the steps in
        <td>Empty
       <tr>
        <td>source
-       <td><code>url</code> in <code>state</code> in <a data-link-type="dfn" href="#remote-playback-start-response" id="ref-for-remote-playback-start-response②④">remote-playback-start-response</a> (required field)
+       <td>Selected entry from <code>sources</code> in <a data-link-type="dfn" href="#remote-playback-start-request" id="ref-for-remote-playback-start-request⑧">remote-playback-start-request</a> (required when <code>sources</code> is non-empty; omitted when remoting)
       <tr>
        <td>loading
        <td><code>empty</code>
@@ -2079,8 +2079,8 @@ defined previously in this spec to discover <a data-link-type="dfn" href="#recei
 5.2.4</a> says "Request connection of remote to device. The implementation of this
 step is specific to the user agent." and "Synchronize the current media element
 state with the remote playback state", the controller may send the
-<a data-link-type="dfn" href="#remote-playback-start-request" id="ref-for-remote-playback-start-request⑦">remote-playback-start-request</a> message to the receiver to start remote
-playback.  The <a data-link-type="dfn" href="#remote-playback-start-request" id="ref-for-remote-playback-start-request⑧">remote-playback-start-request</a> URLs must contain the <a data-link-type="dfn" href="https://w3c.github.io/remote-playback/#dfn-remote-playback-source" id="ref-for-dfn-remote-playback-source">remote playback source</a>.  The current <a data-link-type="biblio" href="#biblio-remote-playback" title="Remote Playback API">Remote Playback API</a> only
+<a data-link-type="dfn" href="#remote-playback-start-request" id="ref-for-remote-playback-start-request⑨">remote-playback-start-request</a> message to the receiver to start remote
+playback.  The <a data-link-type="dfn" href="#remote-playback-start-request" id="ref-for-remote-playback-start-request①⓪">remote-playback-start-request</a> URLs must contain the <a data-link-type="dfn" href="https://w3c.github.io/remote-playback/#dfn-remote-playback-source" id="ref-for-dfn-remote-playback-source">remote playback source</a>.  The current <a data-link-type="biblio" href="#biblio-remote-playback" title="Remote Playback API">Remote Playback API</a> only
 allows a single source, but the protocol allows for several and future versions
 of <a data-link-type="biblio" href="#biblio-remote-playback" title="Remote Playback API">Remote Playback API</a> may allow for several.</p>
    <p>When
@@ -3929,11 +3929,6 @@ value should be used.</p>
      <li><span class="dfn-paneled" id="b2b6fbb0">remote playback source</span>
     </ul>
    <li>
-    <a data-link-type="biblio">[RFC4122]</a> defines the following terms:
-    <ul>
-     <li><span class="dfn-paneled" id="7da0b931">UUID</span>
-    </ul>
-   <li>
     <a data-link-type="biblio">[RFC5646]</a> defines the following terms:
     <ul>
      <li><span class="dfn-paneled" id="8949d077">language tag</span>
@@ -3985,8 +3980,6 @@ value should be used.</p>
    <dd><a href="https://ieeexplore.ieee.org/document/8766229"><cite>IEEE Standard for Floating-Point Arithmetic</cite></a>. 22 July 2019. URL: <a href="https://ieeexplore.ieee.org/document/8766229">https://ieeexplore.ieee.org/document/8766229</a>
    <dt id="biblio-itu-r-bt1359-1">[ITU-R-BT.1359-1]
    <dd><a href="https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf"><cite>ITU-R BT.1359-1, Relative Timing of Sound and Vision for Broadcasting</cite></a>. Recommendation. URL: <a href="https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf">https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf</a>
-   <dt id="biblio-rfc4122">[RFC4122]
-   <dd>P. Leach; M. Mealling; R. Salz. <a href="https://www.rfc-editor.org/info/rfc4122/"><cite>A Universally Unique IDentifier (UUID) URN Namespace</cite></a>. July 2005. Proposed Standard. URL: <a href="https://www.rfc-editor.org/info/rfc4122/">https://www.rfc-editor.org/info/rfc4122/</a>
    <dt id="biblio-security-privacy-questionnaire">[SECURITY-PRIVACY-QUESTIONNAIRE]
    <dd>Theresa O'Connor; Peter Snyder; Simone Onofri. <a href="https://w3c.github.io/security-questionnaire/"><cite>Self-Review Questionnaire: Security and Privacy</cite></a>. URL: <a href="https://w3c.github.io/security-questionnaire/">https://w3c.github.io/security-questionnaire/</a>
    <dt id="biblio-webcodecs-codec-registry">[WEBCODECS-CODEC-REGISTRY]
@@ -4241,7 +4234,6 @@ let dfnPanelData = {
 "649ace3d": {"dfnID":"649ace3d","dfnText":"media resource","external":true,"refSections":[{"refs":[{"id":"ref-for-media-resource"},{"id":"ref-for-media-resource\u2460"},{"id":"ref-for-media-resource\u2461"},{"id":"ref-for-media-resource\u2462"},{"id":"ref-for-media-resource\u2463"}],"title":"7. Remote Playback Protocol"},{"refs":[{"id":"ref-for-media-resource\u2464"},{"id":"ref-for-media-resource\u2465"},{"id":"ref-for-media-resource\u2466"},{"id":"ref-for-media-resource\u2467"},{"id":"ref-for-media-resource\u2468"},{"id":"ref-for-media-resource\u2460\u24ea"},{"id":"ref-for-media-resource\u2460\u2460"}],"title":"7.1. Remote Playback State and Controls"}],"url":"https://html.spec.whatwg.org/multipage/media.html#media-resource"},
 "6c09a22e": {"dfnID":"6c09a22e","dfnText":"variable-length integer","external":true,"refSections":[{"refs":[{"id":"ref-for-name-variable-length-integer-enc"},{"id":"ref-for-name-variable-length-integer-enc\u2460"}],"title":"4. Message delivery using CBOR"},{"refs":[{"id":"ref-for-name-variable-length-integer-enc\u2461"}],"title":"Appendix B: Message Type Key Ranges"}],"url":"https://datatracker.ietf.org/doc/html/rfc9000#name-variable-length-integer-enc"},
 "732fbcbd": {"dfnID":"732fbcbd","dfnText":"fastSeek(time)","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-media-fastseek"}],"title":"7. Remote Playback Protocol"},{"refs":[{"id":"ref-for-dom-media-fastseek\u2460"}],"title":"7.1. Remote Playback State and Controls"}],"url":"https://html.spec.whatwg.org/multipage/media.html#dom-media-fastseek"},
-"7da0b931": {"dfnID":"7da0b931","dfnText":"UUID","external":true,"refSections":[{"refs":[{"id":"ref-for-section-4.4"}],"title":"7. Remote Playback Protocol"}],"url":"https://datatracker.ietf.org/doc/html/rfc4122#section-4.4"},
 "86124915": {"dfnID":"86124915","dfnText":"codecs parameter","external":true,"refSections":[{"refs":[{"id":"ref-for-section-3"}],"title":"8.1. Streaming Protocol Capabilities"}],"url":"https://datatracker.ietf.org/doc/html/rfc6381#section-3"},
 "87430c85": {"dfnID":"87430c85","dfnText":"concise data definition language","external":true,"refSections":[{"refs":[{"id":"ref-for-section-3\u2460"}],"title":"Appendix A: Messages"}],"url":"https://datatracker.ietf.org/doc/html/rfc8610#section-3"},
 "87a0c5de": {"dfnID":"87a0c5de","dfnText":"played","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-media-played"}],"title":"7. Remote Playback Protocol"},{"refs":[{"id":"ref-for-dom-media-played\u2460"}],"title":"7.1. Remote Playback State and Controls"}],"url":"https://html.spec.whatwg.org/multipage/media.html#dom-media-played"},
@@ -4307,8 +4299,8 @@ let dfnPanelData = {
 "remote-playback-availability-response": {"dfnID":"remote-playback-availability-response","dfnText":"remote-playback-availability-response","external":false,"refSections":[{"refs":[{"id":"ref-for-remote-playback-availability-response"},{"id":"ref-for-remote-playback-availability-response\u2460"}],"title":"7. Remote Playback Protocol"}],"url":"#remote-playback-availability-response"},
 "remote-playback-modify-request": {"dfnID":"remote-playback-modify-request","dfnText":"remote-playback-modify-request","external":false,"refSections":[{"refs":[{"id":"ref-for-remote-playback-modify-request"},{"id":"ref-for-remote-playback-modify-request\u2460"}],"title":"7. Remote Playback Protocol"},{"refs":[{"id":"ref-for-remote-playback-modify-request\u2461"}],"title":"7.1. Remote Playback State and Controls"},{"refs":[{"id":"ref-for-remote-playback-modify-request\u2462"}],"title":"7.2. Remote Playback API"}],"url":"#remote-playback-modify-request"},
 "remote-playback-modify-response": {"dfnID":"remote-playback-modify-response","dfnText":"remote-playback-modify-response","external":false,"refSections":[{"refs":[{"id":"ref-for-remote-playback-modify-response"}],"title":"7. Remote Playback Protocol"},{"refs":[{"id":"ref-for-remote-playback-modify-response\u2460"}],"title":"7.2. Remote Playback API"}],"url":"#remote-playback-modify-response"},
-"remote-playback-start-request": {"dfnID":"remote-playback-start-request","dfnText":"remote-playback-start-request","external":false,"refSections":[{"refs":[{"id":"ref-for-remote-playback-start-request"},{"id":"ref-for-remote-playback-start-request\u2460"},{"id":"ref-for-remote-playback-start-request\u2461"}],"title":"7. Remote Playback Protocol"},{"refs":[{"id":"ref-for-remote-playback-start-request\u2462"},{"id":"ref-for-remote-playback-start-request\u2463"},{"id":"ref-for-remote-playback-start-request\u2464"},{"id":"ref-for-remote-playback-start-request\u2465"}],"title":"7.1. Remote Playback State and Controls"},{"refs":[{"id":"ref-for-remote-playback-start-request\u2466"},{"id":"ref-for-remote-playback-start-request\u2467"}],"title":"7.2. Remote Playback API"}],"url":"#remote-playback-start-request"},
-"remote-playback-start-response": {"dfnID":"remote-playback-start-response","dfnText":"remote-playback-start-response","external":false,"refSections":[{"refs":[{"id":"ref-for-remote-playback-start-response"},{"id":"ref-for-remote-playback-start-response\u2460"}],"title":"7. Remote Playback Protocol"},{"refs":[{"id":"ref-for-remote-playback-start-response\u2461"},{"id":"ref-for-remote-playback-start-response\u2462"},{"id":"ref-for-remote-playback-start-response\u2463"},{"id":"ref-for-remote-playback-start-response\u2464"},{"id":"ref-for-remote-playback-start-response\u2465"},{"id":"ref-for-remote-playback-start-response\u2466"},{"id":"ref-for-remote-playback-start-response\u2467"},{"id":"ref-for-remote-playback-start-response\u2468"},{"id":"ref-for-remote-playback-start-response\u2460\u24ea"},{"id":"ref-for-remote-playback-start-response\u2460\u2460"},{"id":"ref-for-remote-playback-start-response\u2460\u2461"},{"id":"ref-for-remote-playback-start-response\u2460\u2462"},{"id":"ref-for-remote-playback-start-response\u2460\u2463"},{"id":"ref-for-remote-playback-start-response\u2460\u2464"},{"id":"ref-for-remote-playback-start-response\u2460\u2465"},{"id":"ref-for-remote-playback-start-response\u2460\u2466"},{"id":"ref-for-remote-playback-start-response\u2460\u2467"},{"id":"ref-for-remote-playback-start-response\u2460\u2468"},{"id":"ref-for-remote-playback-start-response\u2461\u24ea"},{"id":"ref-for-remote-playback-start-response\u2461\u2460"},{"id":"ref-for-remote-playback-start-response\u2461\u2461"},{"id":"ref-for-remote-playback-start-response\u2461\u2462"},{"id":"ref-for-remote-playback-start-response\u2461\u2463"}],"title":"7.1. Remote Playback State and Controls"}],"url":"#remote-playback-start-response"},
+"remote-playback-start-request": {"dfnID":"remote-playback-start-request","dfnText":"remote-playback-start-request","external":false,"refSections":[{"refs":[{"id":"ref-for-remote-playback-start-request"},{"id":"ref-for-remote-playback-start-request\u2460"},{"id":"ref-for-remote-playback-start-request\u2461"}],"title":"7. Remote Playback Protocol"},{"refs":[{"id":"ref-for-remote-playback-start-request\u2462"},{"id":"ref-for-remote-playback-start-request\u2463"},{"id":"ref-for-remote-playback-start-request\u2464"},{"id":"ref-for-remote-playback-start-request\u2465"},{"id":"ref-for-remote-playback-start-request\u2466"},{"id":"ref-for-remote-playback-start-request\u2467"}],"title":"7.1. Remote Playback State and Controls"},{"refs":[{"id":"ref-for-remote-playback-start-request\u2468"},{"id":"ref-for-remote-playback-start-request\u2460\u24ea"}],"title":"7.2. Remote Playback API"}],"url":"#remote-playback-start-request"},
+"remote-playback-start-response": {"dfnID":"remote-playback-start-response","dfnText":"remote-playback-start-response","external":false,"refSections":[{"refs":[{"id":"ref-for-remote-playback-start-response"},{"id":"ref-for-remote-playback-start-response\u2460"}],"title":"7. Remote Playback Protocol"},{"refs":[{"id":"ref-for-remote-playback-start-response\u2461"},{"id":"ref-for-remote-playback-start-response\u2462"},{"id":"ref-for-remote-playback-start-response\u2463"},{"id":"ref-for-remote-playback-start-response\u2464"},{"id":"ref-for-remote-playback-start-response\u2465"},{"id":"ref-for-remote-playback-start-response\u2466"},{"id":"ref-for-remote-playback-start-response\u2467"},{"id":"ref-for-remote-playback-start-response\u2468"},{"id":"ref-for-remote-playback-start-response\u2460\u24ea"},{"id":"ref-for-remote-playback-start-response\u2460\u2460"},{"id":"ref-for-remote-playback-start-response\u2460\u2461"},{"id":"ref-for-remote-playback-start-response\u2460\u2462"},{"id":"ref-for-remote-playback-start-response\u2460\u2463"},{"id":"ref-for-remote-playback-start-response\u2460\u2464"},{"id":"ref-for-remote-playback-start-response\u2460\u2465"},{"id":"ref-for-remote-playback-start-response\u2460\u2466"},{"id":"ref-for-remote-playback-start-response\u2460\u2467"},{"id":"ref-for-remote-playback-start-response\u2460\u2468"},{"id":"ref-for-remote-playback-start-response\u2461\u24ea"},{"id":"ref-for-remote-playback-start-response\u2461\u2460"},{"id":"ref-for-remote-playback-start-response\u2461\u2461"},{"id":"ref-for-remote-playback-start-response\u2461\u2462"}],"title":"7.1. Remote Playback State and Controls"}],"url":"#remote-playback-start-response"},
 "remote-playback-state-event": {"dfnID":"remote-playback-state-event","dfnText":"remote-playback-state-event","external":false,"refSections":[{"refs":[{"id":"ref-for-remote-playback-state-event"},{"id":"ref-for-remote-playback-state-event\u2460"},{"id":"ref-for-remote-playback-state-event\u2461"},{"id":"ref-for-remote-playback-state-event\u2462"},{"id":"ref-for-remote-playback-state-event\u2463"},{"id":"ref-for-remote-playback-state-event\u2464"},{"id":"ref-for-remote-playback-state-event\u2465"}],"title":"7. Remote Playback Protocol"},{"refs":[{"id":"ref-for-remote-playback-state-event\u2466"}],"title":"7.1. Remote Playback State and Controls"},{"refs":[{"id":"ref-for-remote-playback-state-event\u2467"}],"title":"7.2. Remote Playback API"}],"url":"#remote-playback-state-event"},
 "remote-playback-termination-event": {"dfnID":"remote-playback-termination-event","dfnText":"remote-playback-termination-event","external":false,"refSections":[{"refs":[{"id":"ref-for-remote-playback-termination-event"}],"title":"7. Remote Playback Protocol"}],"url":"#remote-playback-termination-event"},
 "remote-playback-termination-request": {"dfnID":"remote-playback-termination-request","dfnText":"remote-playback-termination-request","external":false,"refSections":[{"refs":[{"id":"ref-for-remote-playback-termination-request"},{"id":"ref-for-remote-playback-termination-request\u2460"}],"title":"7. Remote Playback Protocol"},{"refs":[{"id":"ref-for-remote-playback-termination-request\u2461"}],"title":"7.2. Remote Playback API"}],"url":"#remote-playback-termination-request"},
@@ -4678,7 +4670,6 @@ let refsData = {
 "#video-encoding-offer": {"displayText":"video-encoding-offer","export":true,"for_":[],"level":"","normative":true,"shortname":"openscreen-application","spec":"openscreen-application","status":"local","text":"video-encoding-offer","type":"dfn","url":"#video-encoding-offer"},
 "#video-frame": {"displayText":"video-frame","export":true,"for_":[],"level":"","normative":true,"shortname":"openscreen-application","spec":"openscreen-application","status":"local","text":"video-frame","type":"dfn","url":"#video-frame"},
 "09174256_https://datatracker.ietf.org/doc/html/rfc9000#name-variable-length-integer-enc": {"displayText":"Variable-Length Integer Encoding","export":true,"for_":[],"level":"","normative":true,"shortname":"rfc9000","spec":"rfc9000","status":"anchor-block","text":"variable-length integer encoding","type":"dfn","url":"https://datatracker.ietf.org/doc/html/rfc9000#name-variable-length-integer-enc"},
-"https://datatracker.ietf.org/doc/html/rfc4122#section-4.4": {"displayText":"UUID","export":true,"for_":[],"level":"","normative":true,"shortname":"rfc4122","spec":"rfc4122","status":"anchor-block","text":"uuid","type":"dfn","url":"https://datatracker.ietf.org/doc/html/rfc4122#section-4.4"},
 "https://datatracker.ietf.org/doc/html/rfc5646#section-2": {"displayText":"language tag","export":true,"for_":[],"level":"","normative":true,"shortname":"rfc5646","spec":"rfc5646","status":"anchor-block","text":"language tag","type":"dfn","url":"https://datatracker.ietf.org/doc/html/rfc5646#section-2"},
 "https://datatracker.ietf.org/doc/html/rfc6381#section-3": {"displayText":"codecs parameter","export":true,"for_":[],"level":"","normative":true,"shortname":"rfc6381","spec":"rfc6381","status":"anchor-block","text":"codecs parameter","type":"dfn","url":"https://datatracker.ietf.org/doc/html/rfc6381#section-3"},
 "https://datatracker.ietf.org/doc/html/rfc8610#section-3": {"displayText":"concise data definition language","export":true,"for_":[],"level":"","normative":true,"shortname":"rfc8610","spec":"rfc8610","status":"anchor-block","text":"concise data definition language","type":"dfn","url":"https://datatracker.ietf.org/doc/html/rfc8610#section-3"},
