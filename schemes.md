@@ -1,7 +1,7 @@
 # Schemes and Open Screen Protocol
 
 This document discusses the usage of HTTP schemes as a mechanism to make [Open
-Screen Protocol](https://webscreens.github.io/openscreenprotocol/) (OSP) agents
+Screen Protocol](https://w3c.github.io/openscreenprotocol/) (OSP) agents
 extensible to support other kinds of applications in the future without the need
 for agreement between the agent implementations.
 
@@ -83,9 +83,9 @@ the core OSP standard to work with a non-https application; this is true of
 believe that a non-https URL is available for presentation (because the
 receiving agent reports the URL as supported), but not be able to launch and
 control the presentation successfully via OSP.  If [OSP
-extensions](https://webscreens.github.io/openscreenprotocol/#protocol-extensions)
+extensions](https://w3c.github.io/openscreenprotocol/#protocol-extensions)
 are required to control a non-https presentation, the non-https scheme may
-need to be mapped to an [OSP capability](https://github.com/webscreens/openscreenprotocol/blob/gh-pages/capabilities.md) so that agents can accurately determine compatbility.
+need to be mapped to an [OSP capability](https://github.com/w3c/openscreenprotocol/blob/main/capabilities.md) so that agents can accurately determine compatbility.
 
 Another concern is the Web security model. Today, browsers decide which schemes
 should be considered secure from the controlling origin's point of view, and
@@ -121,5 +121,5 @@ parameters can be supported in the same way. A receiver that advertises itself
 should use the scheme `hbbtv` during discovery.
 
 *TODO:*
-[Issue #94: Semantics of hbbtv: URLs](https://github.com/webscreens/openscreenprotocol/issues/94)
+[Issue #94: Semantics of hbbtv: URLs](https://github.com/w3c/openscreenprotocol/issues/94)
 

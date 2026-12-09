@@ -70,8 +70,8 @@ changes, please create a new branch instead.
 1. On GitHub, navigate to your fork `https://github.com/YOUR_GITHUB_USERNAME/openscreenprotocol`
 and create a pull request with your changes.
 1. Assuming there are no concerns from the group in a reasonable time, the editor
-will merge the changes to the upstream `webscreens/openscreenprotocol` repository,
-and the Editor's Draft hosted at https://webscreens.github.io/openscreenprotocol/
+will merge the changes to the upstream `w3c/openscreenprotocol` repository,
+and the Editor's Draft hosted at https://w3c.github.io/openscreenprotocol/
 is automatically updated.
 1. Pull requests sometimes contain work-in-progress commits such as "fix typos" or
 "oops" commits, that do not need to be included in the Git history of the main

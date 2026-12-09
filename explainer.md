@@ -90,18 +90,18 @@ An interaction between Open Screen agents consists of the following phases.
 *Phase 1.* Discovery and connection.
 
 Initially, an agent _S_ [advertises itself using
-mDNS](https://w3c.github.io/openscreenprotocol/#discovery) as available for
-other agents to connect to.  Another agent, _C_, [initiates a connection](https://w3c.github.io/openscreenprotocol/#transport) using QUIC to the port and IP address advertised by _S_.
+mDNS](https://w3c.github.io/openscreenprotocol/network.html#discovery) as available for
+other agents to connect to.  Another agent, _C_, [initiates a connection](https://w3c.github.io/openscreenprotocol/network.html#transport) using QUIC to the port and IP address advertised by _S_.
 
 *Phase 2.* Authentication.
 
 [TLS 1.3 is used to secure the
-connection](https://w3c.github.io/openscreenprotocol/#tls-13) between _C_ and
+connection](https://w3c.github.io/openscreenprotocol/network.html#tls-13) between _C_ and
 _S_.  If _C_ and _S_ have not authenticated before, they negotiate one party to
 present a one-time code and the other party to accept the code.  (Typically the
 end user is asked to input into _C_ a code presented on the screen of
 _S_.)  [SPAKE2 is used to generate a shared
-secret](https://w3c.github.io/openscreenprotocol/#authentication-with-spake2)
+secret](https://w3c.github.io/openscreenprotocol/network.html#authentication-with-spake2)
 and verify the identities of the TLS 1.3 endpoints.
 
 *Phase 3.* Capability exchange.
