@@ -7,7 +7,7 @@
   <link href="https://www.w3.org/StyleSheets/TR/2021/W3C-ED" rel="stylesheet">
   <meta content="Bikeshed version e0b165ae4, updated Mon Nov 2 15:16:49 2026 -0800" name="generator">
   <link href="https://w3c.github.io/openscreenprotocol/application.html" rel="canonical">
-  <meta content="76303c6143b971c020d6e57b32f4a4b7312be1f9" name="revision">
+  <meta content="c2066f56b7b72caf3fd5bcfbebe39b1f46d9f6fb" name="revision">
   <meta content="dark light" name="color-scheme">
   <link href="https://www.w3.org/StyleSheets/TR/2021/dark.css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css">
 <style>
@@ -3667,6 +3667,13 @@ the wire smaller.</p>
   <span class="p">?</span> <span class="mi">2</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="o">*</span> <span class="nx">receiver-stats-audio</span><span class="p">]</span> <span class="c1">; audio</span>
   <span class="p">?</span> <span class="mi">3</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="o">*</span> <span class="nx">receiver-stats-video</span><span class="p">]</span> <span class="c1">; video</span>
 <span class="p">}</span>
+
+<span class="c1">; type key 133</span>
+<span class="nc"><dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="video-request">video-request</dfn> </span><span class="p">=</span> <span class="p">{</span>
+  <span class="mi">0</span><span class="p">:</span> <span class="kt">uint</span> <span class="c1">; encoding-id</span>
+  <span class="mi">1</span><span class="p">:</span> <span class="kt">uint</span> <span class="c1">; sequence-number</span>
+  <span class="p">?</span> <span class="mi">2</span><span class="p">:</span> <span class="kt">uint</span> <span class="c1">; highest-decoded-frame-sequence-number</span>
+<span class="p">}</span>
 </pre>
     </div>
    </div>
@@ -3849,6 +3856,7 @@ value should be used.</p>
    <li><a href="#verified-display-name">verified display name</a><span>, in § 11.6.1</span>
    <li><a href="#video-encoding-offer">video-encoding-offer</a><span>, in § Unnumbered section</span>
    <li><a href="#video-frame">video-frame</a><span>, in § Unnumbered section</span>
+   <li><a href="#video-request">video-request</a><span>, in § Unnumbered section</span>
   </ul>
   <h3 class="heading no-num no-ref settled" id="index-defined-elsewhere"><span class="content">Terms defined by reference</span><a class="self-link" href="#index-defined-elsewhere"></a></h3>
   <ul class="index">
@@ -4321,6 +4329,7 @@ let dfnPanelData = {
 "verified-display-name": {"dfnID":"verified-display-name","dfnText":"verified display name","external":false,"refSections":[{"refs":[{"id":"ref-for-verified-display-name"}],"title":"11.6.1. Instance and Display Names"}],"url":"#verified-display-name"},
 "video-encoding-offer": {"dfnID":"video-encoding-offer","dfnText":"video-encoding-offer","external":false,"refSections":[{"refs":[{"id":"ref-for-video-encoding-offer"},{"id":"ref-for-video-encoding-offer\u2460"},{"id":"ref-for-video-encoding-offer\u2461"},{"id":"ref-for-video-encoding-offer\u2462"}],"title":"8.4. Video"}],"url":"#video-encoding-offer"},
 "video-frame": {"dfnID":"video-frame","dfnText":"video-frame","external":false,"refSections":[{"refs":[{"id":"ref-for-video-frame"}],"title":"7. Remote Playback Protocol"},{"refs":[{"id":"ref-for-video-frame\u2460"}],"title":"8.4. Video"},{"refs":[{"id":"ref-for-video-frame\u2461"}],"title":"Appendix C: Media Time Conversions"}],"url":"#video-frame"},
+"video-request": {"dfnID":"video-request","dfnText":"video-request","external":false,"refSections":[],"url":"#video-request"},
 };
 
 document.addEventListener("DOMContentLoaded", ()=>{
