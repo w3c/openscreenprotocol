@@ -39,6 +39,9 @@ Things you can do:
 * `make lint` checks the input document for errors.
 * `make watch` runs in the background and regenerates `application.html` immediately
    after you modify `application.bs`.
+* `make` also regenerates `application_messages.html` from
+  `application_messages.cddl`. Commit both files together; CI fails if the
+  committed HTML is out of date.
 
 ## Using GitHub
 

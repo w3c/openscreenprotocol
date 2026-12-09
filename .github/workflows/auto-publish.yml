@@ -1,8 +1,8 @@
 # Workflow based on the main w3c/spec-prod action example:
 # https://github.com/w3c/spec-prod/#basic-usage
 #
-# Custom code added to generate the CDDL messages appendix for inclusion in the
-# generated specification file.
+# Custom code added to check that the committed CDDL messages appendix
+# (application_messages.html) matches application_messages.cddl.
 
 name: Build, Validate, and Deploy
 
@@ -35,13 +35,9 @@ jobs:
         with:
           python-version: '3.15'
 
-      - name: Install Python dependencies
-        run: |
-          ${{ steps.setup-python.outputs.python-path }} -m pip install --upgrade pip
-          ${{ steps.setup-python.outputs.python-path }} -m pip install Pygments
-
-      - name: Generate application_messages.html
-        run: ${{ steps.setup-python.outputs.python-path }} scripts/pygmentize_dir.py
+      # Uses the Pygments version pinned in the Makefile.
+      - name: Check application_messages.html is up to date
+        run: make check-cddl PYTHON=${{ steps.setup-python.outputs.python-path }}
 
       # See doc at https://github.com/w3c/spec-prod/#spec-prod
       # The action only deploys the generated spec to the gh-pages branch when

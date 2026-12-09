@@ -8,12 +8,14 @@ PYTHON ?= python3
 VENV ?= .venv
 VENV_PYTHON = $(VENV)/bin/python
 VENV_STAMP = $(VENV)/.deps-installed
-PYTHON_DEPS ?= Pygments
+# Pygments is pinned: application_messages.html is committed, and its output
+# changes between Pygments releases.
+PYTHON_DEPS ?= Pygments==2.21.0
 
 # Define all spec source files
 BS_SOURCES = application.bs
 
-.PHONY: lint watch all venv clean-venv
+.PHONY: lint watch all venv clean-venv check-cddl
 
 all: application.html
 
@@ -39,6 +41,13 @@ MESSAGE_SCRIPTS = $(PYGMENTIZE_DIR) scripts/cddl_lexer.py scripts/openscreen_cdd
 
 $(CDDL_OUTPUTS) : $(CDDL_SOURCES) $(MESSAGE_SCRIPTS) $(VENV_STAMP)
 	$(VENV_PYTHON) $(PYGMENTIZE_DIR)
+
+# Regenerate the committed CDDL outputs unconditionally (file timestamps are
+# meaningless after a fresh checkout) and fail if they differ from git.
+check-cddl: $(VENV_STAMP)
+	$(VENV_PYTHON) $(PYGMENTIZE_DIR)
+	git diff --exit-code -- $(CDDL_OUTPUTS) || \
+		(echo "$(CDDL_OUTPUTS) is out of date: run make and commit it." && false)
 
 lint: $(BS_SOURCES)
 	@for file in $(BS_SOURCES); do \
