@@ -419,7 +419,7 @@ should send [=presentation-url-availability-event=] messages when URL
 availabilities change.  Such events contain the following values:
 
 : watch-id
-:: The watch-id given in the [=presentation-url-availability-response=],
+:: The watch-id given in the [=presentation-url-availability-request=],
     used to refer to the presentation URLs whose availability has changed.
 
 : url-availabilities
@@ -714,7 +714,7 @@ particular URL or set of URLs, the controller may send a
 : headers
 :: headers that the receiver should use to fetch the
     urls.  For example,
-    [[REMOTE-PLAYBACK#establishing-a-connection-with-a-remote-playback-device|section 6.2.4 of
+    [[REMOTE-PLAYBACK#establishing-a-connection-with-a-remote-playback-device|section 5.2.4 of
     the Remote Playback API]] says that the Accept-Language header should be
     provided.
 
@@ -740,7 +740,7 @@ watch-duration) send [=remote-playback-availability-event=]  messages if
 URL availabilities change.  Such events contain the following values:
 
 : watch-id
-:: The watch-id given in the [=remote-playback-availability-response=]
+:: The watch-id given in the [=remote-playback-availability-request=]
     used to refer to the remote playback URLs whose availability has changed.
 
 : url-availabilities
@@ -1266,7 +1266,7 @@ messages defined in [[#remote-playback-protocol]]:
 When [[REMOTE-PLAYBACK#the-list-of-available-remote-playback-devices|section
 5.2.1.2]] says "This list contains [=remote playback devices=] and is populated
 based on an implementation specific discovery mechanism" and
-[[REMOTE-PLAYBACK#the-list-of-available-remote-playback-devices|section
+[[REMOTE-PLAYBACK#monitoring-the-list-of-available-remote-playback-devices|section
 5.2.1.4]] says "Retrieve available remote playback devices (using an
 implementation specific mechanism)", the user agent may use the mDNS, QUIC,
 [=agent-info-request=], and [=remote-playback-availability-request=] messages
@@ -1946,7 +1946,7 @@ Requests, Responses, and Watches {#requests-responses-watches}
 
 Multiple sub-protocols in the Open Screen Protocol have messages that act as
 requests, responses, watches, and events. Most requests have a `request-id`, and
-the agent that receives the request must send exactly one reponse message in
+the agent that receives the request must send exactly one response message in
 return with the same `request-id`.  A watch request has a `watch-id`, and the
 agent that receives the request may send any number of event messages in
 response with the same `watch-id`, until the watch request expires.
