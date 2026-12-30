@@ -358,7 +358,7 @@ Type Key Backwards Compatibility {#message-compatibility}
 --------------------------------
 
 As messages are modified or extended over time, certain rules must be followed
-to maintain backwards compatibiilty with agents that understand older versions
+to maintain backwards compatibility with agents that understand older versions
 of messages.
 
 1. If a required field is added to or removed from a message (either to/from the
@@ -1482,7 +1482,7 @@ Each stream offer contains the following fields:
     default duration.  They can differ by data type and potentially other
     fields, but should be different encodings of the same data.
     (For encodings of different data, use distinct media streams,
-     not distinct encodints with the same media stream).
+     not distinct encodings with the same media stream).
 
 
 Each audio encoding offered defines the following fields:
@@ -1570,7 +1570,7 @@ following fields:
 Each stream request contains the following fields:
 
 : media-stream-id
-:: The ID of the stream reqeusted.
+:: The ID of the stream requested.
 
 : audio (optional)
 :: The requested audio encoding, by encoding ID
@@ -1849,7 +1849,7 @@ Video encoding sender stats include the following fields:
 
 : cumulative-dropped frames
 :: The total number of frames that were not sent due to network, CPU,
-    or other contraints.
+    or other constraints.
 
 
 During a streaming session, the receiver should send stats with the
