@@ -358,7 +358,7 @@ Type Key Backwards Compatibility {#message-compatibility}
 --------------------------------
 
 As messages are modified or extended over time, certain rules must be followed
-to maintain backwards compatibiilty with agents that understand older versions
+to maintain backwards compatibility with agents that understand older versions
 of messages.
 
 1. If a required field is added to or removed from a message (either to/from the
@@ -1405,7 +1405,7 @@ implies support for "p3" and "srgb".
     "hlg" `transfer-function`.)
 
     The media receiver should ignore duplicate entries in `hdr-formats.`
-    If no `hdr-formats` are listed, then the media reciever cannot decode any
+    If no `hdr-formats` are listed, then the media receiver cannot decode any
     HDR formats.
 
 
@@ -1482,7 +1482,7 @@ Each stream offer contains the following fields:
     default duration.  They can differ by data type and potentially other
     fields, but should be different encodings of the same data.
     (For encodings of different data, use distinct media streams,
-     not distinct encodints with the same media stream).
+     not distinct encodings with the same media stream).
 
 
 Each audio encoding offered defines the following fields:
@@ -1570,7 +1570,7 @@ following fields:
 Each stream request contains the following fields:
 
 : media-stream-id
-:: The ID of the stream reqeusted.
+:: The ID of the stream requested.
 
 : audio (optional)
 :: The requested audio encoding, by encoding ID
@@ -1619,7 +1619,7 @@ array-based grouping rather than a struct-based grouping.  For
 required fields, this allows for a more efficient use of bytes on the
 wire, which is important for streaming audio because the payload is
 typically so small and every byte of overhead is relatively large.  In
-order to accomodate optional values in the array-based grouping, one
+order to accommodate optional values in the array-based grouping, one
 optional field in the array is used to hold all optional values in a
 struct-based grouping.  This will hopefully provide a good balance of
 efficiency and flexibility.
@@ -1666,7 +1666,7 @@ Video {#streaming-video}
 Media senders may send video to media receivers by sending [=video-frame=]
 messages (see [[#appendix-a]]) with the following keys and values.  A video
 frame message contains an encoded video frame (an encoded image) at a specific
-point in time or over a specfic time range (if the duration is known).  A series
+point in time or over a specific time range (if the duration is known).  A series
 of encoded video frames that share a codec and a timeline form a video encoding.
 
 Issue(343): Rewrite the following to not depend on QUIC specifics.
@@ -1674,7 +1674,7 @@ Issue(343): Rewrite the following to not depend on QUIC specifics.
 To allow for video frames to be sent out of order, they may be sent in
 separate QUIC streams.  If the encoding is a long chain of encoded video frames
 dependent on the previous one back until an independent frame, it may make sense
-to send them in a single QUIC stream starting at the indepdendent frame and
+to send them in a single QUIC stream starting at the independent frame and
 ending at the last dependent frame.
 
 : encoding-id
@@ -1797,7 +1797,7 @@ QUIC streams.
 
 : highest-decoded-frame-sequence-number: uint
 :: If set, the media sender may generate a video frame dependent on the last decoded
-    frame.  If not set, the media sender must generate an indepdendent (key) frame.
+    frame.  If not set, the media sender must generate an independent (key) frame.
 
 Stats {#streaming-stats}
 ------------------------------
@@ -1849,7 +1849,7 @@ Video encoding sender stats include the following fields:
 
 : cumulative-dropped frames
 :: The total number of frames that were not sent due to network, CPU,
-    or other contraints.
+    or other constraints.
 
 
 During a streaming session, the receiver should send stats with the
