@@ -992,7 +992,7 @@ intentionally mirror settable attributes and methods of the
     for more details.
 
 : playback-rate
-:: Set the rate a which the media plays. See
+:: Set the rate at which the media plays. See
     {{HTMLMediaElement/playbackRate|HTMLMediaElement.playbackRate}}
     for more details.  If not set in the initial controls, it is left to the
     receiver to decide.  This is optional for the receiver to support and if not
