@@ -1027,7 +1027,7 @@ intentionally mirror settable attributes and methods of the
     unchanged.  Set the mode, add cues, and remove cues by id. See
     {{HTMLMediaElement/textTracks|HTMLMediaElement.textTracks}}
     for more details.  Note that future specifications or extensions to this
-    specifications are expected to add new fields to the [=text-track-cue=]
+    specification are expected to add new fields to the [=text-track-cue=]
     (such as text size, alignment, position, etc).  Adding and removing
     cues is optional for the receiver to support and if not supported, the
     receiver will behave as though no cues were added or removed (both adding
