@@ -284,7 +284,7 @@ The various capabilities have the following meanings:
     protocol.
 
 : receive-streaming
-:: The agent can receiving streaming using the streaming protocol.
+:: The agent can receive streaming using the streaming protocol.
 
 : send-streaming
 :: The agent can send streaming using the streaming protocol.
@@ -350,7 +350,7 @@ Variable-length integers are encoded in the [=Variable-Length Integer Encoding=]
 used by [[!RFC9000|QUIC]].
 
 Many messages are requests and responses, so a common format is defined for
-those.  A request and a response includes a request ID which is an unsigned
+those.  A request and a response include a request ID which is an unsigned
 integer chosen by the requester.  Responses must include the request ID of the
 request they are associated with.
 
