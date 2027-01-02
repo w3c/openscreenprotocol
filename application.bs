@@ -1551,7 +1551,7 @@ Each data encoding offered defines the following fields:
     in each one.
 
 : default-duration:
-:: The duration of an data frame .  This allows senders to make
+:: The duration of a data frame.  This allows senders to make
     data-frame messages smaller by not including the duration for
     data-frame messages that have the default duration.
 
